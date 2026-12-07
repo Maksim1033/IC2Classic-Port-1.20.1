@@ -548,6 +548,11 @@
   "tooltip.item.ic2.electric_wrench.toggleLosslessMode": "Включить/отключить режим Без потерь",
   "tooltip.item.ic2.energy_card.progress": "Прогресс: %1$s / %2$s",
   "tooltip.item.ic2.error": "Я ОШИБКА",
+  "tooltip.item.ic2.cable.limit": "Макс. пропускная способность: %s EU/t",
+  "tooltip.item.ic2.cable.loss": "Потери энергии: %s EU/блок",
+  "tooltip.item.ic2.cable.insulation": "Изоляция: %1$s / %2$s",
+  "tooltip.item.ic2.transformer.stepdown": "Понижение: %1$s EU/t -> %2$s EU/t",
+  "tooltip.item.ic2.transformer.stepup": "Повышение: %1$s EU/t -> %2$s EU/t",
   "tooltip.item.ic2.eu_reader.active_mode": "Текущий режим: %s",
   "tooltip.item.ic2.eu_reader.cable_flow": "Поток энергии: %sEU/t",
   "tooltip.item.ic2.eu_reader.packet_flow": "Поток пакетов: %s пакетов/t",
@@ -758,5 +763,7 @@
   "tooltip.item.ic2.upgrade_container.valid": "%1$sx %2$s (применено)",
   "tooltip.item.ic2.upgrade_transformer.disabled": "Этот предмет отключен в Лёгком режиме",
   "tooltip.item.ic2.weedex.refill": "Пополняется при истощении, если измельчить порошок в инвентаре",
-  "tooltip.item.ic2.wiki.block_click": "открыть страницу данного блока в вики"
+  "tooltip.item.ic2.wiki.block_click": "открыть страницу данного блока в вики",
+  "tooltip.item.ic2.eu_reader.not_tile": "Не является узлом энергосети",
+  "ic2.generic.text.EUt": "EU/т"
 }

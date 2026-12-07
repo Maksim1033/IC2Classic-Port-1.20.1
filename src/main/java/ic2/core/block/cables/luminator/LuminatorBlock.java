@@ -153,6 +153,7 @@ public class LuminatorBlock
 
    @Override
    public void neighborChanged(BlockState state, Level worldIn, BlockPos pos, Block blockIn, BlockPos fromPos, boolean isMoving) {
+      super.neighborChanged(state, worldIn, pos, blockIn, fromPos, isMoving);
       if (!this.canSurvive(state, worldIn, pos) && !isGlass(worldIn, pos)) {
          worldIn.removeBlock(pos, isMoving);
          Block.popResource(worldIn, pos, new ItemStack(this));

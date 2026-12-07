@@ -625,7 +625,7 @@
   "info.item.ic2.thermometer": "Calor: %1$s / %2$s",
   "info.item.ic2.filter.applied": "Configuração [%s] aplicada como Filtro de Interface",
   "info.item.ic2.filter.failed": "Não foi possível aplicar a configuração [%s] como Filtro de Interface",
-  "itemGroup.ic2": "IC2ClassicPortPagadev",
+  "itemGroup.ic2": "IC2Classic: Port Pagadev",
   "itemGroup.ic2.cfoam": "Blocos de Espuma de Construção IC2 Classic",
   "itemGroup.ic2.food_and_drink": "Comidas e Bebidas IC2 Classic",
   "jei.ic2.reacotr.copy": "Clique para Copiar",
@@ -758,5 +758,16 @@
   "tooltip.ic2.wiki.bookmark.main": "Página Principal",
   "tooltip.ic2.wiki.bookmark.name": "Nome: ",
   "tooltip.ic2.wiki.bookmark.new": "Novo Marcador",
-  "tooltip.ic2.wiki.bookmark.read": "Leia Mais"
+  "tooltip.ic2.wiki.bookmark.read": "Leia Mais",
+  "ic2.itemToolMEter.mode": "Mode:",
+  "ic2.itemToolMEter.mode.EnergyIn": "Energy In",
+  "ic2.itemToolMEter.mode.EnergyOut": "Energy Out",
+  "ic2.itemToolMEter.mode.EnergyGain": "Energy Gain",
+  "ic2.itemToolMEter.mode.Voltage": "Voltage",
+  "ic2.itemToolMEter.mode.switch": "Switch to:",
+  "ic2.itemToolMEter.mode.reset": "Reset",
+  "ic2.itemToolMEter.cycle": "Cycle: %s sec",
+  "ic2.itemToolMEter.avg": "Avg:",
+  "ic2.itemToolMEter.max/min": "Max/Min:",
+  "ic2.generic.text.EUt": "EU/t"
 }

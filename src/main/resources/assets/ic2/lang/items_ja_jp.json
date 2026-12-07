@@ -548,6 +548,11 @@
   "tooltip.item.ic2.electric_wrench.toggleLosslessMode": "無損失モードの有効/無効を切り替える",
   "tooltip.item.ic2.energy_card.progress": "進捗: %1$s / %2$s",
   "tooltip.item.ic2.error": "エラーが発生しました",
+  "tooltip.item.ic2.cable.limit": "最大許容量: %s EU/t",
+  "tooltip.item.ic2.cable.loss": "損失: %s EU/ブロック",
+  "tooltip.item.ic2.cable.insulation": "絶縁: %1$s / %2$s",
+  "tooltip.item.ic2.transformer.stepdown": "降圧: %1$s EU/t -> %2$s EU/t",
+  "tooltip.item.ic2.transformer.stepup": "昇圧: %1$s EU/t -> %2$s EU/t",
   "tooltip.item.ic2.eu_reader.active_mode": "現在のモード: %s",
   "tooltip.item.ic2.eu_reader.cable_flow": "エネルギーの流れ: %sEU/t",
   "tooltip.item.ic2.eu_reader.packet_flow": "パケットの流れ: %s パケット/t",
@@ -762,5 +767,7 @@
   "tooltip.item.ic2.upgrade_container.valid": "%1$sx %2$s (適用済み)",
   "tooltip.item.ic2.upgrade_transformer.disabled": "イージーモードのため無効",
   "tooltip.item.ic2.weedex.refill": "インベントリに除草剤がある場合、使い切ると補充",
-  "tooltip.item.ic2.wiki.block_click": "Wikiで該当ブロックのページを開く"
+  "tooltip.item.ic2.wiki.block_click": "Wikiで該当ブロックのページを開く",
+  "tooltip.item.ic2.eu_reader.not_tile": "エネルギーネットワークのタイルではありません",
+  "ic2.generic.text.EUt": "EU/t"
 }

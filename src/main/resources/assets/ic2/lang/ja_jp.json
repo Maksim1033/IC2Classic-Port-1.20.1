@@ -625,7 +625,7 @@
   "info.item.ic2.painter.auto_refill_on": "自動補充有効",
   "info.item.ic2.painter.range": "塗装範囲: %s ブロック",
   "info.item.ic2.thermometer": "熱量: %1$s / %2$s",
-  "itemGroup.ic2": "IC2ClassicPortPagadev",
+  "itemGroup.ic2": "IC2Classic: Port Pagadev",
   "itemGroup.ic2.cfoam": "IC2C CFoamブロック",
   "itemGroup.ic2.food_and_drink": "IC2C 食料と飲料",
   "jei.ic2.reacotr.copy": "クリックでコピー",
@@ -758,5 +758,16 @@
   "tooltip.ic2.wiki.bookmark.main": "メインページ",
   "tooltip.ic2.wiki.bookmark.name": "名前: ",
   "tooltip.ic2.wiki.bookmark.new": "新しいブックマーク",
-  "tooltip.ic2.wiki.bookmark.read": "続きを読む"
+  "tooltip.ic2.wiki.bookmark.read": "続きを読む",
+  "ic2.itemToolMEter.mode": "Mode:",
+  "ic2.itemToolMEter.mode.EnergyIn": "Energy In",
+  "ic2.itemToolMEter.mode.EnergyOut": "Energy Out",
+  "ic2.itemToolMEter.mode.EnergyGain": "Energy Gain",
+  "ic2.itemToolMEter.mode.Voltage": "Voltage",
+  "ic2.itemToolMEter.mode.switch": "Switch to:",
+  "ic2.itemToolMEter.mode.reset": "Reset",
+  "ic2.itemToolMEter.cycle": "Cycle: %s sec",
+  "ic2.itemToolMEter.avg": "Avg:",
+  "ic2.itemToolMEter.max/min": "Max/Min:",
+  "ic2.generic.text.EUt": "EU/t"
 }

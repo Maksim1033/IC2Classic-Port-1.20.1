@@ -1763,40 +1763,40 @@ public class IC2Blocks {
 
    static void addStorage() {
       BATBOX = ((EnergyStorageBlock)registerBlock(
-            new EnergyStorageBlock("batbox", IBlockDropProvider.SELF, ITextureProvider.noStateIC2("electric/energy_storage/batbox"), IC2Tiles.BATBOX)
+            new EnergyStorageBlock("batbox", IBlockDropProvider.SELF, ITextureProvider.noStateIC2("electric/energy_storage/batbox"), IC2Tiles.BATBOX, 40000)
          ))
          .addTooltip(ITooltipProvider.LV_MACHINE)
          .addTooltip(ITooltipProvider.storage(40000))
          .addTooltip(ITooltipProvider.LV_OUT);
       MFE = ((EnergyStorageBlock)registerBlock(
-            new EnergyStorageBlock("mfe", IBlockDropProvider.SELF_OR_MACHINE, ITextureProvider.noStateIC2("electric/energy_storage/mfe"), IC2Tiles.MFE)
+            new EnergyStorageBlock("mfe", IBlockDropProvider.SELF_OR_MACHINE, ITextureProvider.noStateIC2("electric/energy_storage/mfe"), IC2Tiles.MFE, 600000)
          ))
          .addTooltip(ITooltipProvider.MV_MACHINE)
          .addTooltip(ITooltipProvider.storage(600000))
          .addTooltip(ITooltipProvider.MV_OUT);
       MFSU = ((EnergyStorageBlock)registerBlock(
-            new EnergyStorageBlock("mfsu", IBlockDropProvider.SELF_OR_ADV_MACHINE, ITextureProvider.noStateIC2("electric/energy_storage/mfsu"), IC2Tiles.MFSU)
+            new EnergyStorageBlock("mfsu", IBlockDropProvider.SELF_OR_ADV_MACHINE, ITextureProvider.noStateIC2("electric/energy_storage/mfsu"), IC2Tiles.MFSU, 10000000)
          ))
          .addTooltip(ITooltipProvider.HV_MACHINE)
          .addTooltip(ITooltipProvider.storage(10000000))
          .addTooltip(ITooltipProvider.HV_OUT)
          .setOverrideRarity(Rarity.UNCOMMON);
       ESU = ((EnergyStorageBlock)registerBlock(
-            new EnergyStorageBlock("esu", IBlockDropProvider.SELF_OR_ADV_MACHINE, ITextureProvider.noStateIC2("electric/energy_storage/esu"), IC2Tiles.ESU)
+            new EnergyStorageBlock("esu", IBlockDropProvider.SELF_OR_ADV_MACHINE, ITextureProvider.noStateIC2("electric/energy_storage/esu"), IC2Tiles.ESU, 75000000)
          ))
          .addTooltip(ITooltipProvider.EV_MACHINE)
          .addTooltip(ITooltipProvider.storage(75000000))
          .addTooltip(ITooltipProvider.EV_OUT)
          .setOverrideRarity(Rarity.UNCOMMON);
       ISU = ((EnergyStorageBlock)registerBlock(
-            new EnergyStorageBlock("isu", IBlockDropProvider.SELF_OR_ADV_MACHINE, ITextureProvider.noStateIC2("electric/energy_storage/isu"), IC2Tiles.ISU)
+            new EnergyStorageBlock("isu", IBlockDropProvider.SELF_OR_ADV_MACHINE, ITextureProvider.noStateIC2("electric/energy_storage/isu"), IC2Tiles.ISU, 500000000)
          ))
          .addTooltip(ITooltipProvider.IV_MACHINE)
          .addTooltip(ITooltipProvider.storage(500000000))
          .addTooltip(ITooltipProvider.IV_OUT)
          .setOverrideRarity(Rarity.UNCOMMON);
       PESU = ((EnergyStorageBlock)registerBlock(
-            new EnergyStorageBlock("pesu", IBlockDropProvider.SELF_OR_ADV_MACHINE, ITextureProvider.noStateIC2("electric/energy_storage/pesu"), IC2Tiles.PESU)
+            new EnergyStorageBlock("pesu", IBlockDropProvider.SELF_OR_ADV_MACHINE, ITextureProvider.noStateIC2("electric/energy_storage/pesu"), IC2Tiles.PESU, 1000000000)
          ))
          .addTooltip(ITooltipProvider.LuV_MACHINE)
          .addTooltip(ITooltipProvider.storage(1000000000))
@@ -1811,24 +1811,21 @@ public class IC2Blocks {
       TRANSFORMER_LV = ((TransformerBlock)registerBlock(
             new TransformerBlock("transformer_lv", IBlockDropProvider.SELF, ITextureProvider.toggleIC2("electric/transformer/lv"), IC2Tiles.TRANSFORMER_LV)
          ))
-         .addTooltip(ITooltipProvider.MV_MACHINE)
-         .addTooltip(ITooltipProvider.LV_OUT)
+         .addTooltip(ITooltipProvider.transformerSpecs(128, 32))
          .addTooltip(ITooltipProvider.TRANSFORMER_PACKETS);
       TRANSFORMER_MV = ((TransformerBlock)registerBlock(
             new TransformerBlock(
                "transformer_mv", IBlockDropProvider.SELF_OR_MACHINE, ITextureProvider.toggleIC2("electric/transformer/mv"), IC2Tiles.TRANSFORMER_MV
             )
          ))
-         .addTooltip(ITooltipProvider.HV_MACHINE)
-         .addTooltip(ITooltipProvider.MV_OUT)
+         .addTooltip(ITooltipProvider.transformerSpecs(512, 128))
          .addTooltip(ITooltipProvider.TRANSFORMER_PACKETS);
       TRANSFORMER_HV = ((TransformerBlock)registerBlock(
             new TransformerBlock(
                "transformer_hv", IBlockDropProvider.SELF_OR_MV_TRANSFORMER, ITextureProvider.toggleIC2("electric/transformer/hv"), IC2Tiles.TRANSFORMER_HV
             )
          ))
-         .addTooltip(ITooltipProvider.EV_MACHINE)
-         .addTooltip(ITooltipProvider.HV_OUT)
+         .addTooltip(ITooltipProvider.transformerSpecs(2048, 512))
          .addTooltip(ITooltipProvider.TRANSFORMER_PACKETS)
          .setOverrideRarity(Rarity.UNCOMMON);
       TRANSFORMER_EV = ((TransformerBlock)registerBlock(
@@ -1836,8 +1833,7 @@ public class IC2Blocks {
                "transformer_ev", IBlockDropProvider.SELF_OR_HV_TRANSFORMER, ITextureProvider.toggleIC2("electric/transformer/ev"), IC2Tiles.TRANSFORMER_EV
             )
          ))
-         .addTooltip(ITooltipProvider.IV_MACHINE)
-         .addTooltip(ITooltipProvider.EV_OUT)
+         .addTooltip(ITooltipProvider.transformerSpecs(8192, 2048))
          .addTooltip(ITooltipProvider.TRANSFORMER_PACKETS)
          .setOverrideRarity(Rarity.UNCOMMON);
       TRANSFORMER_IV = ((TransformerBlock)registerBlock(
@@ -1845,8 +1841,7 @@ public class IC2Blocks {
                "transformer_iv", IBlockDropProvider.SELF_OR_EV_TRANSFORMER, ITextureProvider.toggleIC2("electric/transformer/iv"), IC2Tiles.TRANSFORMER_IV
             )
          ))
-         .addTooltip(ITooltipProvider.LuV_MACHINE)
-         .addTooltip(ITooltipProvider.IV_OUT)
+         .addTooltip(ITooltipProvider.transformerSpecs(32768, 8192))
          .addTooltip(ITooltipProvider.TRANSFORMER_PACKETS)
          .setOverrideRarity(Rarity.UNCOMMON);
       TRANSFORMER_ADJUSTABLE = ((TransformerBlock)registerBlock(

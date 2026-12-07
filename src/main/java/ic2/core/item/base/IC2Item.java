@@ -24,6 +24,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.boss.EnderDragonPart;
 import net.minecraft.world.entity.boss.enderdragon.EndCrystal;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -48,6 +49,7 @@ public class IC2Item extends Item implements ILangHelper, IAdvancedTooltip, IReg
    static final Consumer<LivingEntity> EMPTY_BASE = T -> {
    };
    protected ResourceLocation id;
+   protected CreativeModeTab group;
    Boolean foiled;
    List<ITooltipProvider> providers = null;
 
@@ -55,10 +57,20 @@ public class IC2Item extends Item implements ILangHelper, IAdvancedTooltip, IReg
       super((properties == null ? new PropertiesBuilder() : properties).group(IC2.IC2_MAIN_GROUP).build());
       this.id = GameData.checkPrefix(itemName.toLowerCase(), false);
       this.foiled = properties == null ? null : properties.isFoiled();
+      this.group = properties != null && properties.getGroup() != null ? properties.getGroup() : IC2.IC2_MAIN_GROUP;
    }
 
    public IC2Item(String itemName) {
       this(itemName, null);
+   }
+
+   @Override
+   public boolean allowedIn(CreativeModeTab group) {
+      return this.group == null ? group == IC2.IC2_MAIN_GROUP : this.group == group;
+   }
+
+   public CreativeModeTab getGroup() {
+      return this.group;
    }
 
    @Override

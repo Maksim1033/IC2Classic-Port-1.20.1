@@ -90,14 +90,14 @@ public class TickScheduler implements ITickScheduler {
    public void onClientTick() {
       this.clientTicker++;
 
-      while (!this.serverCallbacks.isEmpty()) {
+      while (!this.clientCallbacks.isEmpty()) {
          Entry<Long, List<IntSupplier>> entry = this.clientCallbacks.firstEntry();
          if (entry.getKey() > this.clientTicker) {
             return;
          }
 
          List<IntSupplier> toExecute = entry.getValue();
-         this.serverCallbacks.pollFirstEntry();
+         this.clientCallbacks.pollFirstEntry();
 
          for (IntSupplier ticket : toExecute) {
             int delay = ticket.getAsInt();

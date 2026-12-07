@@ -94,7 +94,8 @@ public class EUReaderTool extends IC2Item implements ISimpleItemModel, IHasHeldG
          if (mode == EUReaderTool.ReaderMode.POWER_FLOW) {
             IEnergyNet.GridTile tile = EnergyNet.INSTANCE.getTiles(context.getLevel(), context.getClickedPos());
             if (tile == null) {
-               return InteractionResult.FAIL;
+               context.getPlayer().displayClientMessage(Component.translatable("tooltip.item.ic2.eu_reader.not_tile"), true);
+               return InteractionResult.SUCCESS;
             }
 
             TransferStats stat = EnergyNet.INSTANCE.getStats(tile.getMainTile());
@@ -135,7 +136,14 @@ public class EUReaderTool extends IC2Item implements ISimpleItemModel, IHasHeldG
          if (mode == EUReaderTool.ReaderMode.POWER_STATS) {
             IEnergyTile tilex = EnergyNet.INSTANCE.getTile(context.getLevel(), context.getClickedPos());
             if (tilex == null) {
-               return InteractionResult.FAIL;
+               IEnergyNet.GridTile grid = EnergyNet.INSTANCE.getTiles(context.getLevel(), context.getClickedPos());
+               if (grid != null) {
+                  tilex = grid.getMainTile();
+               }
+            }
+            if (tilex == null) {
+               context.getPlayer().displayClientMessage(Component.translatable("tooltip.item.ic2.eu_reader.not_tile"), true);
+               return InteractionResult.SUCCESS;
             }
 
             if (tilex instanceof IEnergySource source) {
@@ -177,7 +185,14 @@ public class EUReaderTool extends IC2Item implements ISimpleItemModel, IHasHeldG
          if (mode == EUReaderTool.ReaderMode.REAL_TIME_STAT) {
             IEnergyTile tilexx = EnergyNet.INSTANCE.getTile(context.getLevel(), context.getClickedPos());
             if (tilexx == null) {
-               return InteractionResult.FAIL;
+               IEnergyNet.GridTile grid = EnergyNet.INSTANCE.getTiles(context.getLevel(), context.getClickedPos());
+               if (grid != null) {
+                  tilexx = grid.getMainTile();
+               }
+            }
+            if (tilexx == null) {
+               context.getPlayer().displayClientMessage(Component.translatable("tooltip.item.ic2.eu_reader.not_tile"), true);
+               return InteractionResult.SUCCESS;
             }
 
             CompoundTag nbt = stack.getOrCreateTag();
@@ -214,8 +229,28 @@ public class EUReaderTool extends IC2Item implements ISimpleItemModel, IHasHeldG
    }
 
    public void onDataBufferReceived(ItemStack stack, Player player, String id, NBTBuffer buffer, Dist targetSide) {
-      if (player.containerMenu instanceof EUReaderContainer && id.equals("EU_INFO")) {
-         ((EUReaderContainer)player.containerMenu).getHolder().accept(buffer);
+      if (player.containerMenu instanceof EUReaderContainer container) {
+         if (id.equals("EU_INFO")) {
+            container.getHolder().accept(buffer);
+         } else if (id.equals("EU_CMD")) {
+            CompoundTag nbt = buffer.getNBT();
+            if (nbt != null) {
+               CompoundTag cmd = nbt.contains("cmd") ? nbt.getCompound("cmd") : nbt;
+               EUReaderInventory inv = container.getHolder();
+               if (cmd.contains("mode")) {
+                  inv.setMode(cmd.getInt("mode"));
+               } else if (cmd.getBoolean("reset")) {
+                  inv.reset();
+               }
+               CompoundTag meterNbt = new CompoundTag();
+               meterNbt.putInt("mode", inv.mode);
+               meterNbt.putDouble("avg", inv.resultAvg);
+               meterNbt.putDouble("min", inv.resultMin);
+               meterNbt.putDouble("max", inv.resultMax);
+               meterNbt.putInt("count", inv.resultCount);
+               IC2.NETWORKING.get(true).sendItemBuffer(player, stack, "EU_INFO", new NBTBuffer("meter", meterNbt));
+            }
+         }
       }
    }
 
@@ -245,9 +280,9 @@ public class EUReaderTool extends IC2Item implements ISimpleItemModel, IHasHeldG
    }
 
    public static enum ReaderMode implements CollectionUtils.IIndexEnum {
-      POWER_FLOW(0, "power_flow"),
-      POWER_STATS(1, "power_stats"),
-      REAL_TIME_STAT(2, "real_time_stats");
+      REAL_TIME_STAT(0, "real_time_stats"),
+      POWER_FLOW(1, "power_flow"),
+      POWER_STATS(2, "power_stats");
 
       public static final EUReaderTool.ReaderMode[] MODES = CollectionUtils.createSortedArray(values());
       final int index;
@@ -268,7 +303,7 @@ public class EUReaderTool extends IC2Item implements ISimpleItemModel, IHasHeldG
       }
 
       public static EUReaderTool.ReaderMode byIndex(int index) {
-         return MODES[index % MODES.length];
+         return MODES[Math.floorMod(index, MODES.length)];
       }
    }
 }

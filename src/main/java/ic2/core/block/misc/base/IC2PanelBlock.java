@@ -43,7 +43,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-public class IC2PanelBlock extends IC2Block implements ICustomBlockModel, IAutoCreator, IDualLogged, PainterHelper.IPaintable {
+public class IC2PanelBlock extends IC2Block implements ICustomBlockModel, IAutoCreator, IDualLogged, PainterHelper.IPaintable, ic2.core.item.base.ICreativeTabProvider {
    public static final BooleanProperty WATER = BlockStateProperties.WATERLOGGED;
    public static final BooleanProperty LAVA = IC2Properties.LAVA_LOGGED;
    public static final EnumProperty<StairsShape> SHAPE = BlockStateProperties.STAIRS_SHAPE;
@@ -155,6 +155,14 @@ public class IC2PanelBlock extends IC2Block implements ICustomBlockModel, IAutoC
    @Override
    public BaseModel getForCustomState(BlockState state) {
       return new RailingModel(state, this.textureFolder, this.textureName);
+   }
+
+   @Override
+   public net.minecraft.world.item.CreativeModeTab getGroup() {
+      if (this.material instanceof ic2.core.item.base.ICreativeTabProvider provider) {
+         return provider.getGroup();
+      }
+      return ic2.core.IC2.IC2_MAIN_GROUP;
    }
 
    @Override

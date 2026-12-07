@@ -50,7 +50,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.registries.GameData;
 
-public class IC2SlabBlock extends SlabBlock implements IBlockModel, IAutoCreator, IBlockModifiers, PainterHelper.IPaintable, IRegistryProvider {
+public class IC2SlabBlock extends SlabBlock implements IBlockModel, IAutoCreator, IBlockModifiers, PainterHelper.IPaintable, IRegistryProvider, ic2.core.item.base.ICreativeTabProvider {
    private static final AABB BOTTOM = new AABB(0.0, 0.0, 0.0, 16.0, 8.0, 16.0);
    private static final AABB TOP = new AABB(0.0, 8.0, 0.0, 16.0, 16.0, 16.0);
    private String textureName;
@@ -92,6 +92,14 @@ public class IC2SlabBlock extends SlabBlock implements IBlockModel, IAutoCreator
 
    public static IC2SlabBlock createCFoamSlab(DyeableBlock block, DyeableMap colorMap) {
       return new IC2SlabBlock.IC2LavaSlabBlock(block, "cfoam_slab_", "cfoam/normal", colorMap);
+   }
+
+   @Override
+   public net.minecraft.world.item.CreativeModeTab getGroup() {
+      if (this.material instanceof ic2.core.item.base.ICreativeTabProvider provider) {
+         return provider.getGroup();
+      }
+      return ic2.core.IC2.IC2_MAIN_GROUP;
    }
 
    @Override

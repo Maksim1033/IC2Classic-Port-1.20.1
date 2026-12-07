@@ -92,10 +92,12 @@ public class NetworkManagerClient extends NetworkManager {
 
    @Override
    public void sendItemEvent(Player player, ItemStack stack, int key, int value) {
+      this.sendClientItemEvent(stack, key, value);
    }
 
    @Override
    public void sendItemBuffer(Player player, ItemStack stack, String id, INetworkDataBuffer buffer) {
+      this.sendClientItemBuffer(stack, id, buffer);
    }
 
    @Override

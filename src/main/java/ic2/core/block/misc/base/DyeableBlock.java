@@ -36,7 +36,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-public class DyeableBlock extends IC2Block implements IBlockModel, PainterHelper.IPaintable {
+public class DyeableBlock extends IC2Block implements IBlockModel, PainterHelper.IPaintable, ic2.core.item.base.ICreativeTabProvider {
    public static final BooleanProperty LIGHT = IC2Properties.LIGHT;
    public static final BooleanProperty REDSTONE = IC2Properties.REDSTONE;
    private DyeColor color;
@@ -71,6 +71,11 @@ public class DyeableBlock extends IC2Block implements IBlockModel, PainterHelper
    public DyeableBlock setGroup(CreativeModeTab group) {
       this.group = group;
       return this;
+   }
+
+   @Override
+   public CreativeModeTab getGroup() {
+      return this.group;
    }
 
    protected void createBlockStateDefinition(Builder<Block, BlockState> builder) {

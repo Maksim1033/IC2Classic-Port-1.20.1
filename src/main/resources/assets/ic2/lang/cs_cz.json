@@ -621,7 +621,7 @@
   "info.item.ic2.thermometer": "Heat: %1$s / %2$s",
   "info.item.ic2.filter.applied": "Applied Setup [%s] as a Gui Filter",
   "info.item.ic2.filter.failed": "Couldn't apply Setup [%s] as a Gui Filter",
-  "itemGroup.ic2": "IC2ClassicPortPagadev",
+  "itemGroup.ic2": "IC2Classic: Port Pagadev",
   "itemGroup.ic2.cfoam": "IC2Classic CFoam Blocks",
   "itemGroup.ic2.food_and_drink": "IC2Classic Food & Drinks",
   "jei.ic2.reacotr.copy": "Click to Copy",
@@ -754,5 +754,16 @@
   "tooltip.ic2.wiki.bookmark.main": "Main Page",
   "tooltip.ic2.wiki.bookmark.name": "Name: ",
   "tooltip.ic2.wiki.bookmark.new": "New Bookmark",
-  "tooltip.ic2.wiki.bookmark.read": "Read More"
+  "tooltip.ic2.wiki.bookmark.read": "Read More",
+  "ic2.itemToolMEter.mode": "Mode:",
+  "ic2.itemToolMEter.mode.EnergyIn": "Energy In",
+  "ic2.itemToolMEter.mode.EnergyOut": "Energy Out",
+  "ic2.itemToolMEter.mode.EnergyGain": "Energy Gain",
+  "ic2.itemToolMEter.mode.Voltage": "Voltage",
+  "ic2.itemToolMEter.mode.switch": "Switch to:",
+  "ic2.itemToolMEter.mode.reset": "Reset",
+  "ic2.itemToolMEter.cycle": "Cycle: %s sec",
+  "ic2.itemToolMEter.avg": "Avg:",
+  "ic2.itemToolMEter.max/min": "Max/Min:",
+  "ic2.generic.text.EUt": "EU/t"
 }

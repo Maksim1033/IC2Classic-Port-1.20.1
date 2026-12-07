@@ -47,7 +47,8 @@ public class LuminatorTileEntity extends BaseTileEntity implements ITickListener
 
    public LuminatorTileEntity(BlockPos pos, BlockState state) {
       super(pos, state);
-      this.addNetworkFields(new String[]{"glassBlock"});
+      this.sensitive = true;
+      this.addNetworkFields(new String[]{"glassBlock", "inverted"});
    }
 
    @Override
@@ -55,6 +56,7 @@ public class LuminatorTileEntity extends BaseTileEntity implements ITickListener
       super.load(compound);
       this.energy = NBTUtils.getInt(compound, "energy", this.maxEnergy);
       this.glassBlock = NBTUtils.loadItem(compound, "glass", ItemStack.EMPTY);
+      this.inverted = compound.getBoolean("inverted");
    }
 
    @Override
@@ -62,13 +64,22 @@ public class LuminatorTileEntity extends BaseTileEntity implements ITickListener
       super.saveAdditional(compound);
       NBTUtils.putInt(compound, "energy", this.energy, this.maxEnergy);
       NBTUtils.saveItem(compound, "glass", this.glassBlock);
+      compound.putBoolean("inverted", this.inverted);
    }
 
    @Override
    public boolean onRightClick(Player player, InteractionHand hand, Direction side, BlockHitResult hit) {
       ItemStack held = player.getItemInHand(hand);
-      if (held.isEmpty() && !this.glassBlock.isEmpty() && player.isShiftKeyDown()) {
-         this.setGlass(ItemStack.EMPTY);
+      if (held.isEmpty()) {
+         if (!this.glassBlock.isEmpty() && player.isShiftKeyDown()) {
+            this.setGlass(ItemStack.EMPTY);
+            return true;
+         }
+         if (!this.getLevel().isClientSide) {
+            this.inverted = !this.inverted;
+            this.updateTileField("inverted");
+            this.onStateChanged();
+         }
          return true;
       } else {
          Block block = Block.byItem(held.getItem());
@@ -113,7 +124,7 @@ public class LuminatorTileEntity extends BaseTileEntity implements ITickListener
          IC2.PLATFORM.markBlockForRenderUpdate(this.getBlockPos());
       }
 
-      if (fields.contains("isActive") || fields.contains("lightLevel")) {
+      if (fields.contains("isActive") || fields.contains("lightLevel") || fields.contains("inverted")) {
          this.getLevel().getChunkSource().getLightEngine().checkBlock(this.getBlockPos());
          IC2.PLATFORM.markBlockForRenderUpdate(this.getBlockPos());
       }
@@ -149,6 +160,10 @@ public class LuminatorTileEntity extends BaseTileEntity implements ITickListener
    @Override
    public void onLoaded() {
       super.onLoaded();
+      if (!this.getLevel().isClientSide) {
+         this.needsRedstoneUpdate = true;
+         this.handleRedstone();
+      }
       if (!this.addedToEnet) {
          this.addedToEnet = true;
          EnergyNet.INSTANCE.addTile(this);
@@ -202,15 +217,21 @@ public class LuminatorTileEntity extends BaseTileEntity implements ITickListener
    @Override
    public void onTick() {
       if (this.clock(10)) {
-         if (this.energy > 0) {
-            if (!this.isActive()) {
-               this.energy--;
+         if (!this.getLevel().isClientSide) {
+            if (this.needsRedstoneUpdate) {
+               this.handleRedstone();
             }
+            boolean shouldBeLit = (this.signal > 0) != this.inverted;
+            if (shouldBeLit && this.energy > 0) {
+               if (!this.isActive()) {
+                  this.energy--;
+               }
 
-            this.setActive(true);
-            this.energy--;
-         } else {
-            this.setActive(false);
+               this.setActive(true);
+               this.energy--;
+            } else {
+               this.setActive(false);
+            }
          }
       }
    }

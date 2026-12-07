@@ -193,4 +193,37 @@ public class ResourceAndModelVerificationTest {
         Assertions.assertEquals("textures/gui/container/creative_inventory/tab_items.png", ic2.core.utils.IC2ItemGroup.DEFAULT_BACKGROUND.getPath());
         Assertions.assertEquals("textures/gui/container/creative_inventory/tabs.png", ic2.core.utils.IC2ItemGroup.DEFAULT_TABS_IMAGE.getPath());
     }
+
+    @Test
+    @DisplayName("Verify transformer and eu-reader GUI textures exist")
+    public void testPortGuiTexturesExist() {
+        Path transformerGui = ASSETS_PATH.resolve(Paths.get("textures", "gui_sprites", "blocks", "storage", "gui_transformer.png"));
+        Path meterGui = ASSETS_PATH.resolve(Paths.get("textures", "gui_sprites", "items", "gui_tool_meter.png"));
+
+        Assertions.assertTrue(Files.exists(transformerGui), "gui_transformer.png must exist");
+        Assertions.assertTrue(Files.exists(meterGui), "gui_tool_meter.png must exist");
+    }
+
+    @Test
+    @DisplayName("Verify data-driven damage type definitions exist")
+    public void testDamageTypeDefinitions() {
+        Path damageTypeDir = RESOURCES_PATH.resolve(Paths.get("data", "ic2", "damage_type"));
+        Assertions.assertTrue(Files.exists(damageTypeDir), "data/ic2/damage_type directory must exist");
+        Assertions.assertTrue(Files.exists(damageTypeDir.resolve("electricity.json")), "electricity.json must exist");
+        Assertions.assertTrue(Files.exists(damageTypeDir.resolve("radiation.json")), "radiation.json must exist");
+        Assertions.assertTrue(Files.exists(damageTypeDir.resolve("nuke.json")), "nuke.json must exist");
+    }
+
+    @Test
+    @DisplayName("Verify Creative Tab title format in en_us.json")
+    public void testCreativeTabTitle() throws Exception {
+        Path enUs = ASSETS_PATH.resolve(Paths.get("lang", "en_us.json"));
+        Assertions.assertTrue(Files.exists(enUs), "en_us.json must exist");
+
+        try (FileReader reader = new FileReader(enUs.toFile())) {
+            JsonObject json = GSON.fromJson(reader, JsonObject.class);
+            Assertions.assertTrue(json.has("itemGroup.ic2"), "en_us.json must have 'itemGroup.ic2'");
+            Assertions.assertEquals("IC2Classic: Port Pagadev", json.get("itemGroup.ic2").getAsString());
+        }
+    }
 }

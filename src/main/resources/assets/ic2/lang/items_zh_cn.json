@@ -548,6 +548,11 @@
   "tooltip.item.ic2.electric_wrench.toggleLosslessMode": "启用/禁用无损模式",
   "tooltip.item.ic2.energy_card.progress": "进度：%1$s/%2$s",
   "tooltip.item.ic2.error": "错误",
+  "tooltip.item.ic2.cable.limit": "最大容量: %s EU/t",
+  "tooltip.item.ic2.cable.loss": "损耗: %s EU/格",
+  "tooltip.item.ic2.cable.insulation": "绝缘: %1$s / %2$s",
+  "tooltip.item.ic2.transformer.stepdown": "降压: %1$s EU/t -> %2$s EU/t",
+  "tooltip.item.ic2.transformer.stepup": "升压: %1$s EU/t -> %2$s EU/t",
   "tooltip.item.ic2.eu_reader.active_mode": "当前模式：%s",
   "tooltip.item.ic2.eu_reader.cable_flow": "流经功率：%sEU/t",
   "tooltip.item.ic2.eu_reader.packet_flow": "电流：%s p/t",
@@ -750,5 +755,7 @@
   "tooltip.item.ic2.upgrade.usage.mul": "能耗：%s%%",
   "tooltip.item.ic2.upgrade_container.invalid": "%1$sx%2$s（已禁用）",
   "tooltip.item.ic2.upgrade_container.valid": "%1$sx%2$s（已应用）",
-  "tooltip.item.ic2.weedex.refill": "如果蛤粉在背包中，则在耗尽时重新填充"
+  "tooltip.item.ic2.weedex.refill": "如果蛤粉在背包中，则在耗尽时重新填充",
+  "tooltip.item.ic2.eu_reader.not_tile": "不是能量网络方块",
+  "ic2.generic.text.EUt": "EU/t"
 }

@@ -46,6 +46,17 @@ public class IC2BlockItem extends BlockItem implements IItemColorListener, IRegi
    }
 
    @Override
+   public boolean allowedIn(CreativeModeTab group) {
+      if (this.isCreativeDisabled()) {
+         return false;
+      }
+      if (this.getBlock() instanceof ICreativeTabProvider provider) {
+         return provider.getGroup() == group;
+      }
+      return group == IC2.IC2_MAIN_GROUP;
+   }
+
+   @Override
    public ResourceLocation getRegistryName() {
       return this.id;
    }

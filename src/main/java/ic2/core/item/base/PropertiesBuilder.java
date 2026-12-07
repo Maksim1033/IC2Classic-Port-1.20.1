@@ -76,6 +76,10 @@ public class PropertiesBuilder {
       return this;
    }
 
+   public CreativeModeTab getGroup() {
+      return this.group;
+   }
+
    public PropertiesBuilder groupOverride(CreativeModeTab group) {
       this.group = group;
       return this;

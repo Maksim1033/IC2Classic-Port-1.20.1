@@ -1,7 +1,10 @@
 package ic2.core.item.inv.inventory;
 
 import ic2.api.energy.EnergyNet;
+import ic2.api.energy.IEnergyNet;
 import ic2.api.energy.PacketStats;
+import ic2.api.energy.TransferStats;
+import ic2.api.energy.tile.IEnergyConductor;
 import ic2.api.energy.tile.IEnergySink;
 import ic2.api.energy.tile.IEnergySource;
 import ic2.api.energy.tile.IEnergyTile;
@@ -41,10 +44,55 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.registries.ForgeRegistries;
 
 public class EUReaderInventory extends PortableInventory {
+   public int mode = 0;
+   public double resultAvg = 0.0;
+   public double resultMin = 0.0;
+   public double resultMax = 0.0;
+   public int resultCount = 0;
+   public long lastTotalIn = -1;
+   public long lastTotalOut = -1;
+   public long lastTotalPower = -1;
+   public long lastTotalPackets = -1;
+   public long lastTime = 0;
    Long2ObjectMap<EUReaderInventory.SinkInfo> receivers = new Long2ObjectLinkedOpenHashMap();
    Long2ObjectMap<EUReaderInventory.SourceInfo> emitters = new Long2ObjectLinkedOpenHashMap();
    public List<EUReaderInventory.SinkInfo> sortedReceivers = CollectionUtils.<EUReaderInventory.SinkInfo>createList();
    public List<EUReaderInventory.SourceInfo> sortedEmitters = CollectionUtils.<EUReaderInventory.SourceInfo>createList();
+
+   public void reset() {
+      this.resultCount = 0;
+      this.resultAvg = 0.0;
+      this.resultMin = 0.0;
+      this.resultMax = 0.0;
+      this.lastTotalIn = -1;
+      this.lastTotalOut = -1;
+      this.lastTotalPower = -1;
+      this.lastTotalPackets = -1;
+      this.lastTime = 0;
+   }
+
+   public void setMode(int mode) {
+      this.mode = mode;
+      this.reset();
+      ItemStack stack = this.getInventoryStack();
+      if (stack != null && !stack.isEmpty()) {
+         stack.getOrCreateTag().putInt("meter_mode", mode);
+      }
+   }
+
+   @Override
+   public void load(CompoundTag nbt) {
+      super.load(nbt);
+      if (nbt != null && nbt.contains("meter_mode")) {
+         this.mode = nbt.getInt("meter_mode");
+      }
+   }
+
+   @Override
+   public void save(CompoundTag nbt) {
+      super.save(nbt);
+      nbt.putInt("meter_mode", this.mode);
+   }
 
    public EUReaderInventory(Player owner, IHasHeldGui held, ItemStack stack, Slot slot) {
       super(owner, held, stack, slot);
@@ -62,6 +110,16 @@ public class EUReaderInventory extends PortableInventory {
 
    @OnlyIn(Dist.CLIENT)
    public void accept(NBTBuffer buffer) {
+      CompoundTag tag = buffer.getNBT();
+      if (tag != null && tag.contains("meter")) {
+         CompoundTag meterNbt = tag.getCompound("meter");
+         this.mode = meterNbt.getInt("mode");
+         this.resultAvg = meterNbt.getDouble("avg");
+         this.resultMin = meterNbt.getDouble("min");
+         this.resultMax = meterNbt.getDouble("max");
+         this.resultCount = meterNbt.getInt("count");
+         return;
+      }
       LongSet receivedSinks = new LongOpenHashSet(this.receivers.keySet());
       LongSet receivedSource = new LongOpenHashSet(this.emitters.keySet());
       boolean changedSinks = false;
@@ -130,17 +188,115 @@ public class EUReaderInventory extends PortableInventory {
 
    public static void processEnergyNet(ItemStack stack, Player player, BlockPos pos) {
       IEnergyTile tile = EnergyNet.INSTANCE.getTile(player.level(), pos);
-      if (tile != null) {
-         ListTag list = new ListTag();
+      if (tile == null) {
+         IEnergyNet.GridTile grid = EnergyNet.INSTANCE.getTiles(player.level(), pos);
+         if (grid != null) {
+            tile = grid.getMainTile();
+         }
+      }
+      if (tile != null && player.containerMenu instanceof EUReaderContainer container) {
+         EUReaderInventory inv = container.getHolder();
+         long currentTime = player.level().getGameTime();
+         if (inv.lastTime == 0L) {
+            inv.lastTime = currentTime;
+            TransferStats stats = EnergyNet.INSTANCE.getStats(tile);
+            inv.lastTotalIn = stats != null ? stats.getEnergyIn() : 0L;
+            inv.lastTotalOut = stats != null ? stats.getEnergyOut() : 0L;
+            List<PacketStats> packetStatsList = EnergyNet.INSTANCE.getPacketStats(tile);
+            if (packetStatsList != null) {
+               long packetPower = 0L;
+               long packetCount = 0L;
+               for (PacketStats ps : packetStatsList) {
+                  packetPower += ps.getPower();
+                  packetCount += ps.getPackets();
+               }
+               inv.lastTotalPower = packetPower;
+               inv.lastTotalPackets = packetCount;
+            }
+            return;
+         }
 
-         for (PacketStats stat : EnergyNet.INSTANCE.getPacketStats(tile)) {
-            CompoundTag nbt = pack(stat);
-            if (nbt != null) {
-               list.add(nbt);
+         long deltaTicks = currentTime - inv.lastTime;
+         if (deltaTicks <= 0L) {
+            return;
+         }
+
+         TransferStats stats = EnergyNet.INSTANCE.getStats(tile);
+         long totalIn = stats != null ? stats.getEnergyIn() : 0L;
+         long totalOut = stats != null ? stats.getEnergyOut() : 0L;
+
+         double inRate = (double)(totalIn - inv.lastTotalIn) / (double)deltaTicks;
+         double outRate = (double)(totalOut - inv.lastTotalOut) / (double)deltaTicks;
+
+         List<PacketStats> packetStatsList = EnergyNet.INSTANCE.getPacketStats(tile);
+         long packetPower = 0L;
+         long packetCount = 0L;
+         if (packetStatsList != null) {
+            for (PacketStats ps : packetStatsList) {
+               packetPower += ps.getPower();
+               packetCount += ps.getPackets();
             }
          }
 
-         IC2.NETWORKING.get(true).sendItemBuffer(player, stack, "EU_INFO", new NBTBuffer("data", list));
+         double voltage = 0.0;
+         if (inv.lastTotalPackets >= 0L && packetCount > inv.lastTotalPackets) {
+            voltage = (double)(packetPower - inv.lastTotalPower) / (double)(packetCount - inv.lastTotalPackets);
+         } else if (inRate > 0.0 || outRate > 0.0) {
+            if (tile instanceof IEnergySource s) {
+               voltage = (double)EnergyNet.INSTANCE.getPowerFromTier(s.getSourceTier());
+            } else if (tile instanceof IEnergySink s) {
+               voltage = (double)EnergyNet.INSTANCE.getPowerFromTier(s.getSinkTier());
+            } else if (tile instanceof IEnergyConductor c) {
+               voltage = (double)(c.getConductorBreakdownEnergy() - 1);
+            }
+         }
+
+         double sample = switch (inv.mode) {
+            case 1 -> outRate;
+            case 2 -> inRate - outRate;
+            case 3 -> voltage;
+            default -> inRate;
+         };
+
+         if (inv.resultCount == 0) {
+            inv.resultAvg = sample;
+            inv.resultMin = sample;
+            inv.resultMax = sample;
+         } else {
+            if (sample < inv.resultMin) inv.resultMin = sample;
+            if (sample > inv.resultMax) inv.resultMax = sample;
+            inv.resultAvg = (inv.resultAvg * (double)inv.resultCount + sample * (double)deltaTicks) / (double)(inv.resultCount + deltaTicks);
+         }
+         inv.resultCount += (int)deltaTicks;
+
+         inv.lastTotalIn = totalIn;
+         inv.lastTotalOut = totalOut;
+         inv.lastTotalPower = packetPower;
+         inv.lastTotalPackets = packetCount;
+         inv.lastTime = currentTime;
+
+         if (inv.resultCount <= deltaTicks || currentTime % 4L == 0L) {
+            CompoundTag meterNbt = new CompoundTag();
+            meterNbt.putInt("mode", inv.mode);
+            meterNbt.putDouble("avg", inv.resultAvg);
+            meterNbt.putDouble("min", inv.resultMin);
+            meterNbt.putDouble("max", inv.resultMax);
+            meterNbt.putInt("count", inv.resultCount);
+            IC2.NETWORKING.get(true).sendItemBuffer(player, stack, "EU_INFO", new NBTBuffer("meter", meterNbt));
+         }
+
+         if (packetStatsList != null && !packetStatsList.isEmpty()) {
+            ListTag list = new ListTag();
+            for (PacketStats stat : packetStatsList) {
+               CompoundTag nbt = pack(stat);
+               if (nbt != null) {
+                  list.add(nbt);
+               }
+            }
+            if (!list.isEmpty()) {
+               IC2.NETWORKING.get(true).sendItemBuffer(player, stack, "EU_INFO", new NBTBuffer("data", list));
+            }
+         }
       }
    }
 

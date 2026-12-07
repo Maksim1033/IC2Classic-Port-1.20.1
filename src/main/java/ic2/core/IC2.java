@@ -297,6 +297,7 @@ public class IC2 implements APIHelper {
    }
 
    public void onServerStartingEvent(ServerAboutToStartEvent event) {
+      ic2.api.util.IC2DamageSource.initRegistry(event.getServer().registryAccess());
       if (event.getServer() instanceof DedicatedServer) {
          ItemStackCache.INSTANCE.init();
       }

@@ -1,20 +1,26 @@
 package ic2.core.block.base.tiles.impls;
 
 import ic2.api.energy.EnergyNet;
+import ic2.api.energy.TransferStats;
 import ic2.api.energy.tile.IEnergyAcceptor;
 import ic2.api.energy.tile.IEnergyEmitter;
 import ic2.api.energy.tile.IEnergySink;
 import ic2.api.energy.tile.IMultiEnergySource;
 import ic2.api.network.buffer.NetworkInfo;
+import ic2.api.network.tile.INetworkClientEventListener;
 import ic2.api.tiles.readers.IEUStorage;
 import ic2.core.block.base.features.ITickListener;
 import ic2.core.block.base.features.ITileActivityProvider;
 import ic2.core.block.base.features.IWrenchableTile;
 import ic2.core.block.base.tiles.BaseTileEntity;
+import ic2.core.block.storage.container.TransformerContainer;
+import ic2.core.inventory.base.ITileGui;
+import ic2.core.inventory.container.IC2Container;
 import ic2.core.utils.helpers.NBTUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -25,12 +31,20 @@ public abstract class BaseTransformerTileEntity
    ITickListener,
    IEUStorage,
    IWrenchableTile,
-   ITileActivityProvider {
+   ITileActivityProvider,
+   ITileGui,
+   INetworkClientEventListener {
    public int lowOutput;
    public int highOutput;
    public int maxEnergy;
    @NetworkInfo
    public int energy = 0;
+   @NetworkInfo(NetworkInfo.BitLevel.BIT_8)
+   public int mode = 0;
+   @NetworkInfo
+   public int inputFlow = 0;
+   @NetworkInfo
+   public int outputFlow = 0;
    public boolean addedToEnergyNet = false;
 
    public BaseTransformerTileEntity(BlockPos pos, BlockState state, int low, int high, int max) {
@@ -38,19 +52,23 @@ public abstract class BaseTransformerTileEntity
       this.lowOutput = low;
       this.highOutput = high;
       this.maxEnergy = max;
-      this.addGuiFields(new String[]{"energy"});
+      this.inputFlow = high;
+      this.outputFlow = low;
+      this.addGuiFields(new String[]{"energy", "mode", "inputFlow", "outputFlow"});
    }
 
    @Override
    public void saveAdditional(CompoundTag compound) {
       super.saveAdditional(compound);
       NBTUtils.putInt(compound, "energy", this.energy, 0);
+      NBTUtils.putInt(compound, "mode", this.mode, 0);
    }
 
    @Override
    public void load(CompoundTag compound) {
       super.load(compound);
       this.energy = compound.getInt("energy");
+      this.mode = compound.getInt("mode");
    }
 
    @Override
@@ -84,10 +102,53 @@ public abstract class BaseTransformerTileEntity
       return this.getSinkTier();
    }
 
+   public int getInputFlow() {
+      return this.isActive() ? this.lowOutput : this.highOutput;
+   }
+
+   public int getOutputFlow() {
+      return this.isActive() ? this.highOutput : this.lowOutput;
+   }
+
    @Override
    public void onTick() {
       this.handleRedstone();
-      this.setActive(this.isRedstonePowered());
+      boolean active = switch (this.mode) {
+         case 1 -> false;
+         case 2 -> true;
+         default -> this.isRedstonePowered();
+      };
+      this.setActive(active);
+
+      int in = this.getInputFlow();
+      int out = this.getOutputFlow();
+      if (in != this.inputFlow || out != this.outputFlow) {
+         this.inputFlow = in;
+         this.outputFlow = out;
+         this.updateGuiFields(new String[]{"inputFlow", "outputFlow"});
+      }
+   }
+
+   @Override
+   public IC2Container createContainer(Player player, InteractionHand hand, Direction side, int windowID) {
+      return new TransformerContainer(this, player, windowID);
+   }
+
+   @Override
+   public void onClientDataReceived(Player entity, int key, int value) {
+      if (key >= 0 && key <= 2) {
+         this.mode = key;
+         boolean active = switch (this.mode) {
+            case 1 -> false;
+            case 2 -> true;
+            default -> this.isRedstonePowered();
+         };
+         this.setActive(active);
+         this.inputFlow = this.getInputFlow();
+         this.outputFlow = this.getOutputFlow();
+         this.updateGuiFields(new String[]{"mode", "inputFlow", "outputFlow"});
+         this.setChanged();
+      }
    }
 
    @Override

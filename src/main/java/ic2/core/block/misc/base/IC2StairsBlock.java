@@ -44,7 +44,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.registries.GameData;
 
-public class IC2StairsBlock extends StairBlock implements ICustomBlockModel, IAutoCreator, PainterHelper.IPaintable, IRegistryProvider {
+public class IC2StairsBlock extends StairBlock implements ICustomBlockModel, IAutoCreator, PainterHelper.IPaintable, IRegistryProvider, ic2.core.item.base.ICreativeTabProvider {
    private String textureName;
    private String textureFolder;
    private Block material;
@@ -136,6 +136,14 @@ public class IC2StairsBlock extends StairBlock implements ICustomBlockModel, IAu
    @Override
    public BaseModel getForCustomState(BlockState state) {
       return new StairsModel(state, this.textureFolder, this.textureName);
+   }
+
+   @Override
+   public net.minecraft.world.item.CreativeModeTab getGroup() {
+      if (this.material instanceof ic2.core.item.base.ICreativeTabProvider provider) {
+         return provider.getGroup();
+      }
+      return ic2.core.IC2.IC2_MAIN_GROUP;
    }
 
    @Override

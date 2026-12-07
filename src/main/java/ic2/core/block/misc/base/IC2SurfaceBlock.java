@@ -40,7 +40,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-public class IC2SurfaceBlock extends IC2Block implements IBlockModel, IAutoCreator, IBlockModifiers, PainterHelper.IPaintable {
+public class IC2SurfaceBlock extends IC2Block implements IBlockModel, IAutoCreator, IBlockModifiers, PainterHelper.IPaintable, ic2.core.item.base.ICreativeTabProvider {
    public static final EnumProperty<Half> HALF = BlockStateProperties.HALF;
    public static final BooleanProperty WATER = BlockStateProperties.WATERLOGGED;
    private static final AABB BOTTOM = new AABB(0.0, 0.0, 0.0, 16.0, 2.0, 16.0);
@@ -112,6 +112,14 @@ public class IC2SurfaceBlock extends IC2Block implements IBlockModel, IAutoCreat
          && Block.byItem(context.getItemInHand().getItem()) instanceof IC2SurfaceBlock
          && context.getPlayer() != null
          && context.getPlayer().isShiftKeyDown();
+   }
+
+   @Override
+   public net.minecraft.world.item.CreativeModeTab getGroup() {
+      if (this.material instanceof ic2.core.item.base.ICreativeTabProvider provider) {
+         return provider.getGroup();
+      }
+      return ic2.core.IC2.IC2_MAIN_GROUP;
    }
 
    @Override

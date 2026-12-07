@@ -567,7 +567,7 @@
   "info.item.ic2.painter.auto_refill_on": "자동 채우기 활성화",
   "info.item.ic2.painter.range": "페인터 지름: %s 블록",
   "info.item.ic2.thermometer": "열: %1$s / %2$s",
-  "itemGroup.ic2": "IC2ClassicPortPagadev",
+  "itemGroup.ic2": "IC2Classic: Port Pagadev",
   "itemGroup.ic2.cfoam": "IC2 클래식 CF 블록",
   "itemGroup.ic2.food_and_drink": "IC2 클래식 음식 및 음료",
   "jei.ic2.reacotr.copy": "복사하려면 클릭",
@@ -699,5 +699,16 @@
   "tooltip.ic2.wiki.bookmark.main": "기본 페이지",
   "tooltip.ic2.wiki.bookmark.name": "이름: ",
   "tooltip.ic2.wiki.bookmark.new": "새로운 북마크",
-  "tooltip.ic2.wiki.bookmark.read": "자세히 보기"
+  "tooltip.ic2.wiki.bookmark.read": "자세히 보기",
+  "ic2.itemToolMEter.mode": "Mode:",
+  "ic2.itemToolMEter.mode.EnergyIn": "Energy In",
+  "ic2.itemToolMEter.mode.EnergyOut": "Energy Out",
+  "ic2.itemToolMEter.mode.EnergyGain": "Energy Gain",
+  "ic2.itemToolMEter.mode.Voltage": "Voltage",
+  "ic2.itemToolMEter.mode.switch": "Switch to:",
+  "ic2.itemToolMEter.mode.reset": "Reset",
+  "ic2.itemToolMEter.cycle": "Cycle: %s sec",
+  "ic2.itemToolMEter.avg": "Avg:",
+  "ic2.itemToolMEter.max/min": "Max/Min:",
+  "ic2.generic.text.EUt": "EU/t"
 }

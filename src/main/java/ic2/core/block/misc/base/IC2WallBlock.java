@@ -51,7 +51,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.registries.GameData;
 
-public class IC2WallBlock extends WallBlock implements IAutoCreator, ICustomBlockModel, PainterHelper.IPaintable, IRegistryProvider {
+public class IC2WallBlock extends WallBlock implements IAutoCreator, ICustomBlockModel, PainterHelper.IPaintable, IRegistryProvider, ic2.core.item.base.ICreativeTabProvider {
    private String textureName;
    private String textureFolder;
    private Block material;
@@ -89,6 +89,14 @@ public class IC2WallBlock extends WallBlock implements IAutoCreator, ICustomBloc
 
    public static IC2WallBlock createCFoamWall(DyeableBlock block, DyeableMap colorMap) {
       return new IC2WallBlock.IC2LavaWallBlock(block, "cfoam_wall_", "cfoam/normal", colorMap);
+   }
+
+   @Override
+   public net.minecraft.world.item.CreativeModeTab getGroup() {
+      if (this.material instanceof ic2.core.item.base.ICreativeTabProvider provider) {
+         return provider.getGroup();
+      }
+      return ic2.core.IC2.IC2_MAIN_GROUP;
    }
 
    @Override

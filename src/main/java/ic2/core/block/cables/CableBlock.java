@@ -140,7 +140,7 @@ public abstract class CableBlock
 
    @Override
    public BlockItem createItem() {
-      return new IC2BlockItem(this).disableCreative();
+      return null;
    }
 
    @Override
@@ -236,6 +236,10 @@ public abstract class CableBlock
 
    public final boolean hasInsulation() {
       return this.getCable().insulation > 0;
+   }
+
+   public int getMaxInsulation() {
+      return this.getCable().insulation;
    }
 
    public final IntegerProperty getInsulation() {

@@ -572,7 +572,7 @@
   "info.item.ic2.painter.auto_refill_on": "启用自动补充",
   "info.item.ic2.painter.range": "刷子直径：%s块",
   "info.item.ic2.thermometer": "热量：%1$s/%2$s",
-  "itemGroup.ic2": "IC2ClassicPortPagadev",
+  "itemGroup.ic2": "IC2Classic: Port Pagadev",
   "itemGroup.ic2.cfoam": "工业2经典版泡沫砌块",
   "itemGroup.ic2.food_and_drink": "工业2经典版食品和饮料",
   "jei.ic2.reacotr.copy": "单击以复制",
@@ -704,5 +704,16 @@
   "tooltip.ic2.wiki.bookmark.main": "主页面",
   "tooltip.ic2.wiki.bookmark.name": "名称：",
   "tooltip.ic2.wiki.bookmark.new": "新建书签",
-  "tooltip.ic2.wiki.bookmark.read": "阅读更多信息"
+  "tooltip.ic2.wiki.bookmark.read": "阅读更多信息",
+  "ic2.itemToolMEter.mode": "Mode:",
+  "ic2.itemToolMEter.mode.EnergyIn": "Energy In",
+  "ic2.itemToolMEter.mode.EnergyOut": "Energy Out",
+  "ic2.itemToolMEter.mode.EnergyGain": "Energy Gain",
+  "ic2.itemToolMEter.mode.Voltage": "Voltage",
+  "ic2.itemToolMEter.mode.switch": "Switch to:",
+  "ic2.itemToolMEter.mode.reset": "Reset",
+  "ic2.itemToolMEter.cycle": "Cycle: %s sec",
+  "ic2.itemToolMEter.avg": "Avg:",
+  "ic2.itemToolMEter.max/min": "Max/Min:",
+  "ic2.generic.text.EUt": "EU/t"
 }

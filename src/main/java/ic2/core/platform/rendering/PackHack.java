@@ -73,7 +73,7 @@ public class PackHack {
                   return () -> new ByteArrayInputStream("{}".getBytes(StandardCharsets.UTF_8));
                }
                if (path.startsWith("blockstates") && IC2Models.hasCustomModelStates(this.getPath(location, "blockstates"))) {
-                  return () -> new ByteArrayInputStream("{\"variants\":{\"\":{\"model\":\"block/air\"}}}".getBytes(StandardCharsets.UTF_8));
+                  return () -> new ByteArrayInputStream("{\"multipart\":[{\"apply\":{\"model\":\"minecraft:block/air\"}}]}".getBytes(StandardCharsets.UTF_8));
                }
             }
          }

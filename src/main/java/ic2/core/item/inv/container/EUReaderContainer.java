@@ -10,20 +10,18 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class EUReaderContainer extends ItemContainer<EUReaderInventory> {
-   public static final ResourceLocation TEXTURE = new ResourceLocation("ic2", "textures/gui_sprites/items/gui_eu_reader.png");
+   public static final ResourceLocation TEXTURE = new ResourceLocation("ic2", "textures/gui_sprites/items/gui_tool_meter.png");
 
    public EUReaderContainer(EUReaderInventory key, Player player, int id, int windowID) {
       super(key, player, id, windowID);
-      this.addHiddenPlayerInventory(player.getInventory());
+      this.addPlayerInventoryWithOffset(player.getInventory(), 0, 51);
       this.addComponent(new EUReaderComponent(key));
    }
 
    @OnlyIn(Dist.CLIENT)
    @Override
    public void onGuiLoaded(IC2Screen screen) {
-      super.onGuiLoaded(screen);
-      screen.modifySize(70, 43);
-      screen.clearFlag(1);
+      screen.setMaxSize(176, 217);
    }
 
    @Override

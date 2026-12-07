@@ -20,19 +20,19 @@ public class IC2Food extends IC2SimpleItem implements IAutoEatable {
    }
 
    public static IC2Food simpleFood(String name, String textureName, FoodProperties food) {
-      return new IC2Food(name, new PropertiesBuilder().food(food), "food_and_drink", textureName);
+      return new IC2Food(name, new PropertiesBuilder().food(food).group(ic2.core.IC2.FOOD_AND_DRINK_GROUP), "food_and_drink", textureName);
    }
 
    public static IC2Food simpleFood(String name, String textureFolder, String textureName, FoodProperties food) {
-      return new IC2Food(name, new PropertiesBuilder().food(food), textureFolder, textureName);
+      return new IC2Food(name, new PropertiesBuilder().food(food).group(ic2.core.IC2.FOOD_AND_DRINK_GROUP), textureFolder, textureName);
    }
 
    public static IC2Food multiFood(String name, String textureName, int maxEats, FoodProperties food) {
-      return new IC2Food(name, new PropertiesBuilder().food(food).maxDamage(maxEats).canRepair(false), "food_and_drink", textureName);
+      return new IC2Food(name, new PropertiesBuilder().food(food).group(ic2.core.IC2.FOOD_AND_DRINK_GROUP).maxDamage(maxEats).canRepair(false), "food_and_drink", textureName);
    }
 
    public static IC2Food multiFood(String name, String textureFolder, String textureName, int maxEats, FoodProperties food) {
-      return new IC2Food(name, new PropertiesBuilder().food(food).maxDamage(maxEats).canRepair(false), textureFolder, textureName);
+      return new IC2Food(name, new PropertiesBuilder().food(food).group(ic2.core.IC2.FOOD_AND_DRINK_GROUP).maxDamage(maxEats).canRepair(false), textureFolder, textureName);
    }
 
    public IC2Food setAutoEatable() {

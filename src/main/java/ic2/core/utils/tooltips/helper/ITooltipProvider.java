@@ -13,12 +13,12 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 public interface ITooltipProvider extends ILangHelper {
-   ITooltipProvider LV_MACHINE = euReaderTooltip("tooltip.item.ic2.eu_reader.sink_input", Formatters.EU_READER_FORMAT.format(32L));
-   ITooltipProvider MV_MACHINE = euReaderTooltip("tooltip.item.ic2.eu_reader.sink_input", Formatters.EU_READER_FORMAT.format(128L));
-   ITooltipProvider HV_MACHINE = euReaderTooltip("tooltip.item.ic2.eu_reader.sink_input", Formatters.EU_READER_FORMAT.format(512L));
-   ITooltipProvider EV_MACHINE = euReaderTooltip("tooltip.item.ic2.eu_reader.sink_input", Formatters.EU_READER_FORMAT.format(2048L));
-   ITooltipProvider IV_MACHINE = euReaderTooltip("tooltip.item.ic2.eu_reader.sink_input", Formatters.EU_READER_FORMAT.format(8192L));
-   ITooltipProvider LuV_MACHINE = euReaderTooltip("tooltip.item.ic2.eu_reader.sink_input", Formatters.EU_READER_FORMAT.format(32768L));
+   ITooltipProvider LV_MACHINE = tooltip("tooltip.item.ic2.eu_reader.sink_input", Formatters.EU_READER_FORMAT.format(32L));
+   ITooltipProvider MV_MACHINE = tooltip("tooltip.item.ic2.eu_reader.sink_input", Formatters.EU_READER_FORMAT.format(128L));
+   ITooltipProvider HV_MACHINE = tooltip("tooltip.item.ic2.eu_reader.sink_input", Formatters.EU_READER_FORMAT.format(512L));
+   ITooltipProvider EV_MACHINE = tooltip("tooltip.item.ic2.eu_reader.sink_input", Formatters.EU_READER_FORMAT.format(2048L));
+   ITooltipProvider IV_MACHINE = tooltip("tooltip.item.ic2.eu_reader.sink_input", Formatters.EU_READER_FORMAT.format(8192L));
+   ITooltipProvider LuV_MACHINE = tooltip("tooltip.item.ic2.eu_reader.sink_input", Formatters.EU_READER_FORMAT.format(32768L));
    ITooltipProvider LV_OUT = output(32);
    ITooltipProvider MV_OUT = output(128);
    ITooltipProvider HV_OUT = output(512);
@@ -39,6 +39,13 @@ public interface ITooltipProvider extends ILangHelper {
       return new BasicTextToolTip(s, args);
    }
 
+   static ITooltipProvider transformerSpecs(int high, int low) {
+      return (stack, worldIn, tooltip, flagIn) -> {
+         tooltip.add(Component.translatable("tooltip.item.ic2.transformer.stepdown", Formatters.EU_READER_FORMAT.format((long)high), Formatters.EU_READER_FORMAT.format((long)low)).withStyle(net.minecraft.ChatFormatting.GRAY));
+         tooltip.add(Component.translatable("tooltip.item.ic2.transformer.stepup", Formatters.EU_READER_FORMAT.format((long)low), Formatters.EU_READER_FORMAT.format((long)high)).withStyle(net.minecraft.ChatFormatting.GRAY));
+      };
+   }
+
    static ITooltipProvider euReaderTooltip(String s) {
       return new EUReaderTooltip(s);
    }
@@ -48,7 +55,7 @@ public interface ITooltipProvider extends ILangHelper {
    }
 
    static ITooltipProvider output(int euATick) {
-      return new EUReaderTooltip("tooltip.item.ic2.eu_reader.source_output", euATick);
+      return tooltip("tooltip.item.ic2.eu_reader.source_output", euATick);
    }
 
    static ITooltipProvider productionVariable() {
@@ -92,7 +99,7 @@ public interface ITooltipProvider extends ILangHelper {
    }
 
    static ITooltipProvider storage(int storage) {
-      return new EUReaderTooltip("tooltip.item.ic2.eu_reader.storage", Formatters.EU_READER_FORMAT.format((long)storage));
+      return tooltip("tooltip.item.ic2.eu_reader.storage", Formatters.EU_READER_FORMAT.format((long)storage));
    }
 
    static ITooltipProvider production(float euATick) {

@@ -29,7 +29,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-public class IC2CarpetBlock extends IC2Block implements IBlockModel, IBlockModifiers, PainterHelper.IPaintable {
+public class IC2CarpetBlock extends IC2Block implements IBlockModel, IBlockModifiers, PainterHelper.IPaintable, ic2.core.item.base.ICreativeTabProvider {
    private static final VoxelShape SHAPE = Block.box(0.0, 0.0, 0.0, 16.0, 1.0, 16.0);
    protected DyeableMap colorMap;
    private DyeColor color;
@@ -54,6 +54,14 @@ public class IC2CarpetBlock extends IC2Block implements IBlockModel, IBlockModif
 
    public static IC2CarpetBlock createCFoamCarpet(DyeableBlock material, DyeableMap colorMap) {
       return new IC2CarpetBlock(material, "cfoam_wool_carpet_", "cfoam/wool", colorMap);
+   }
+
+   @Override
+   public net.minecraft.world.item.CreativeModeTab getGroup() {
+      if (this.material instanceof ic2.core.item.base.ICreativeTabProvider provider) {
+         return provider.getGroup();
+      }
+      return ic2.core.IC2.IC2_MAIN_GROUP;
    }
 
    @Override

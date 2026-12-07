@@ -39,13 +39,21 @@ public class CableItem extends IC2BlockItem implements ISimpleItemModel, IAdvanc
    BlockState state;
    int euTransfer = 0;
    double euLoss = 0.0;
+   int currentInsulation = 0;
+   int maxInsulation = 0;
 
    public CableItem(String name, BlockState state, String texture) {
       super(state.getBlock(), name);
       this.texture = texture;
       this.state = state;
+      if (state.getBlock() instanceof CableBlock cableBlock) {
+         if (cableBlock.hasInsulation()) {
+            this.currentInsulation = cableBlock.getInsulation(state);
+            this.maxInsulation = cableBlock.getMaxInsulation();
+         }
+      }
       if ((state.hasBlockEntity() ? ((EntityBlock)state.getBlock()).newBlockEntity(BlockPos.ZERO, state) : null) instanceof CableTileEntity cable) {
-         cable.insulation = (byte)((CableBlock)state.getBlock()).getInsulation(state);
+         cable.insulation = (byte)this.currentInsulation;
          this.euTransfer = cable.getConductorBreakdownEnergy() - 1;
          this.euLoss = cable.getConductionLoss();
       }
@@ -54,9 +62,10 @@ public class CableItem extends IC2BlockItem implements ISimpleItemModel, IAdvanc
    @OnlyIn(Dist.CLIENT)
    @Override
    public void addToolTip(ItemStack stack, Player player, TooltipFlag type, ToolTipHelper helper) {
-      if (PlayerHandler.getHandler(player).hasEUReader()) {
-         helper.addSimpleToolTip("tooltip.item.ic2.eu_reader.cable_limit", this.euTransfer);
-         helper.addSimpleToolTip("tooltip.item.ic2.eu_reader.cable_loss", Formatters.CABLE_LOSS_FORMAT.format(this.euLoss));
+      helper.addSimpleToolTip("tooltip.item.ic2.cable.limit", this.euTransfer);
+      helper.addSimpleToolTip("tooltip.item.ic2.cable.loss", Formatters.CABLE_LOSS_FORMAT.format(this.euLoss));
+      if (this.maxInsulation > 0) {
+         helper.addSimpleToolTip("tooltip.item.ic2.cable.insulation", this.currentInsulation, this.maxInsulation);
       }
    }
 

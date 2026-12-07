@@ -548,6 +548,11 @@
   "tooltip.item.ic2.electric_wrench.toggleLosslessMode": "무손실 모드 활성화/비활성화",
   "tooltip.item.ic2.energy_card.progress": "진행률: %1$s / %2$s",
   "tooltip.item.ic2.error": "I AM ERROR",
+  "tooltip.item.ic2.cable.limit": "최대 허용량: %s EU/t",
+  "tooltip.item.ic2.cable.loss": "손실: %s EU/블록",
+  "tooltip.item.ic2.cable.insulation": "절연: %1$s / %2$s",
+  "tooltip.item.ic2.transformer.stepdown": "강압: %1$s EU/t -> %2$s EU/t",
+  "tooltip.item.ic2.transformer.stepup": "승압: %1$s EU/t -> %2$s EU/t",
   "tooltip.item.ic2.eu_reader.active_mode": "현재 모드: %s",
   "tooltip.item.ic2.eu_reader.cable_flow": "에너지 흐름: %sEU/t",
   "tooltip.item.ic2.eu_reader.packet_flow": "패킷 흐름: %s 패킷/t",
@@ -750,5 +755,7 @@
   "tooltip.item.ic2.upgrade.usage.mul": "추가 에너지 사용량: %s%%",
   "tooltip.item.ic2.upgrade_container.invalid": "%1$sx %2$s (비활성화)",
   "tooltip.item.ic2.upgrade_container.valid": "%1$sx %2$s (적용)",
-  "tooltip.item.ic2.weedex.refill": "인벤토리에 가루 분말이 있는 경우 고갈 시 리필"
+  "tooltip.item.ic2.weedex.refill": "인벤토리에 가루 분말이 있는 경우 고갈 시 리필",
+  "tooltip.item.ic2.eu_reader.not_tile": "에너지 네트워크 타일이 아닙니다",
+  "ic2.generic.text.EUt": "EU/t"
 }

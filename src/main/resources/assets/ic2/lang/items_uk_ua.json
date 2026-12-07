@@ -547,6 +547,11 @@
   "tooltip.item.ic2.electric_wrench.losslessWrenchUses": "Залишилось безвтратних використань: %s",
   "tooltip.item.ic2.electric_wrench.toggleLosslessMode": "Перемикання безвтратного режиму",
   "tooltip.item.ic2.error": "Я Є ПОМИЛКА",
+  "tooltip.item.ic2.cable.limit": "Макс. пропускна здатність: %s EU/t",
+  "tooltip.item.ic2.cable.loss": "Втрати енергії: %s EU/блок",
+  "tooltip.item.ic2.cable.insulation": "Ізоляція: %1$s / %2$s",
+  "tooltip.item.ic2.transformer.stepdown": "Зниження: %1$s EU/t -> %2$s EU/t",
+  "tooltip.item.ic2.transformer.stepup": "Підвищення: %1$s EU/t -> %2$s EU/t",
   "tooltip.item.ic2.eu_reader.active_mode": "Поточний режим: %s",
   "tooltip.item.ic2.eu_reader.cable_flow": "Потік енергії: %sEU/т",
   "tooltip.item.ic2.eu_reader.packet_flow": "Потік пакетів: %s Пакетів/т",
@@ -632,7 +637,6 @@
   "tooltip.item.ic2.mining_remote.location.rocket_miner": "Ракетний гірник\nУ: %1$s,\nВідносно: %2$s §c(%3$s §cБлок(ів))§r\nСтан: %4$s\n",
   "tooltip.item.ic2.mining_remote.location.rocket_miner.flying": "Політ",
   "tooltip.item.ic2.mining_remote.location.to_close": "Ракетний гірник знаходиться на відстані не більше 5 блоків від 20-блокової вісі. Дистанційний гірник - це заправна станція, не початкова позиція",
-
   "tooltip.item.ic2.module_energy_shield": "Перемкнути видимість накладання",
   "tooltip.item.ic2.module_energy_shield.disable": "Енергетичний щит буде активним лише при отриманні урону",
   "tooltip.item.ic2.module_energy_shield.enable": "Енергетичний щит постійно активний",
@@ -759,5 +763,7 @@
   "tooltip.item.ic2.upgrade_container.valid": "%1$sx %2$s (Застосовано)",
   "tooltip.item.ic2.upgrade_transformer.disabled": "Цю річ вимкнено у Легкому режимі",
   "tooltip.item.ic2.weedex.refill": "Поповнюється при закінченні, якщо в інвентарі є Ґербіцид",
-  "tooltip.item.ic2.wiki.block_click": "відкрити сторінку цього блоку у вікі"
+  "tooltip.item.ic2.wiki.block_click": "відкрити сторінку цього блоку у вікі",
+  "tooltip.item.ic2.eu_reader.not_tile": "Не є вузлом енергомережі",
+  "ic2.generic.text.EUt": "EU/т"
 }
